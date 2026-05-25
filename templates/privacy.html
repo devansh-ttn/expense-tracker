@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="auth-title">Privacy Policy</h1>
+            <p class="auth-subtitle">How Spendly handles information when you track your spending.</p>
+        </div>
+
+        <div class="auth-card legal-doc">
+            <p class="legal-lead">
+                <em>Last updated: May 25, 2026.</em> This Privacy Policy describes how Spendly (&ldquo;we&rdquo;,
+                &ldquo;us&rdquo;) collects, uses, stores, and shares information in connection with our personal expense
+                tracking service (&ldquo;the Service&rdquo;). It is a general description and not legal advice for your
+                specific situation.
+            </p>
+
+            <h2>Data We Collect</h2>
+            <p>
+                <strong>Account information.</strong> When you register, we collect your name, email address, and a
+                password hash (we do not store your password in plain text). We may also record when your account was
+                created.
+            </p>
+            <p>
+                <strong>Expense records.</strong> When you use Spendly, you may enter amounts, categories, descriptions,
+                and dates for your expenses. This content is associated with your account so we can show your history and
+                summaries.
+            </p>
+            <p>
+                <strong>Technical and usage data.</strong> Like most web applications, we may process server logs, IP
+                addresses, browser type, timestamps, and similar diagnostic data to operate the Service, troubleshoot
+                issues, and protect against abuse. We may also use cookies or similar technologies to keep you signed in
+                and to maintain security (for example, session and anti-forgery tokens).
+            </p>
+
+            <h2>How We Use Your Data</h2>
+            <p>
+                We use the information above to provide, maintain, and improve the Service: to authenticate you, display
+                your dashboard and expense list, apply filters you choose, and send essential service-related messages
+                (such as account or security notices) where applicable.
+            </p>
+            <p>
+                We use technical data to monitor performance, detect fraud or misuse, enforce our terms, and comply with
+                legal obligations when required. We do not sell your personal expense entries or your contact details to
+                third parties for their own marketing.
+            </p>
+            <p>
+                If we ever introduce optional analytics or product-improvement uses beyond what this policy describes,
+                we will update this page and, where appropriate, give you a clear choice or notice before those uses
+                apply.
+            </p>
+
+            <h2>Data Storage</h2>
+            <p>
+                Your information is stored on systems we control or that our hosting and database providers operate on
+                our behalf. We apply reasonable technical and organizational measures designed to protect your data, such
+                as access controls and encrypted transport where supported. No method of storage or transmission over the
+                internet is completely secure; you use the Service understanding that residual risk remains.
+            </p>
+            <p>
+                We retain your account and expense data for as long as your account is active and for a reasonable
+                period afterward if needed for backups, dispute resolution, or legal compliance. You may request
+                deletion of your account where we offer that capability; some information may persist in backups for a
+                limited time before being overwritten.
+            </p>
+
+            <h2>Third Party Services</h2>
+            <p>
+                Spendly may rely on subprocessors for infrastructure (for example, servers and managed databases) and for
+                delivery of the website (for example, fonts or static assets loaded from third-party domains). Those
+                providers process data only as needed to perform their services for us and are expected to handle it in
+                accordance with appropriate confidentiality and security obligations.
+            </p>
+            <p>
+                This policy does not govern third-party sites or services that we do not operate. If you follow a link
+                away from Spendly, the privacy practices of that destination apply instead.
+            </p>
+
+            <h2>Contact Us</h2>
+            <p>
+                If you have questions about this Privacy Policy, how we handle your information, or wish to exercise
+                rights that may apply in your region (such as access, correction, or deletion where available), please
+                contact us using the contact details or in-product options we publish for Spendly. We will respond in line
+                with applicable law and our operational capacity.
+            </p>
+        </div>
+
+        <p class="auth-switch">
+            <a href="{{ url_for('landing') }}">Back to home</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

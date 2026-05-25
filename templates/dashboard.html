@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="page-header-inner">
+        <div>
+            <h1 class="page-title">Your expenses</h1>
+            <p class="page-subtitle">Signed in as {{ current_user.email }}</p>
+        </div>
+        <a href="{{ url_for('add_expense') }}" class="btn-primary">Add expense</a>
+    </div>
+</section>
+
+<section class="panel-section">
+    <div class="panel-inner">
+        <form class="filter-bar" method="get" action="{{ url_for('dashboard') }}">
+            <label class="filter-label">
+                <span>Year</span>
+                <input type="number" name="year" class="form-input form-input-narrow" placeholder="2026"
+                       value="{{ filter_year or '' }}" min="2000" max="2100">
+            </label>
+            <label class="filter-label">
+                <span>Month</span>
+                <input type="number" name="month" class="form-input form-input-narrow" placeholder="1–12"
+                       value="{{ filter_month or '' }}" min="1" max="12">
+            </label>
+            <button type="submit" class="btn-ghost btn-compact">Apply</button>
+            <a href="{{ url_for('dashboard') }}" class="btn-ghost btn-compact">Clear</a>
+        </form>
+
+        <div class="summary-card">
+            <span class="summary-label">Total (this view)</span>
+            <span class="summary-value">₹{{ "%.2f"|format(total) }}</span>
+        </div>
+
+        {% if expenses %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th class="num">Amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in expenses %}
+                    <tr>
+                        <td>{{ e.spent_at }}</td>
+                        <td><span class="tag">{{ e.category }}</span></td>
+                        <td>{{ e.description or '—' }}</td>
+                        <td class="num">₹{{ "%.2f"|format(e.amount) }}</td>
+                        <td class="actions">
+                            <a href="{{ url_for('edit_expense', eid=e.id) }}" class="link-muted">Edit</a>
+                            <form class="inline-delete" method="post" action="{{ url_for('delete_expense', eid=e.id) }}"
+                                  data-confirm="Delete this expense?">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button type="submit" class="link-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No expenses match this filter yet.</p>
+            <a href="{{ url_for('add_expense') }}" class="btn-primary">Add your first expense</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

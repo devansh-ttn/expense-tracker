@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit expense' if expense else 'Add expense' }} — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="page-header-inner">
+        <div>
+            <h1 class="page-title">{{ 'Edit expense' if expense else 'Add expense' }}</h1>
+            <p class="page-subtitle">Log amount in INR, pick a category, and date spent.</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn-ghost">Back to dashboard</a>
+    </div>
+</section>
+
+<section class="panel-section">
+    <div class="panel-inner panel-narrow">
+        <div class="auth-card">
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('edit_expense', eid=expense.id) if expense else url_for('add_expense') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" step="0.01" min="0.01" id="amount" name="amount" class="form-input"
+                           value="{{ expense.amount if expense else '' }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" class="form-input" required>
+                        {% for cat in expense_categories %}
+                        <option value="{{ cat }}" {% if expense and expense.category == cat %}selected{% endif %}>{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" name="description" class="form-input"
+                           value="{{ expense.description if expense else '' }}"
+                           placeholder="What was this for?">
+                </div>
+
+                <div class="form-group">
+                    <label for="spent_at">Date spent</label>
+                    <input type="date" id="spent_at" name="spent_at" class="form-input" required
+                           value="{{ expense.spent_at if expense else today }}">
+                </div>
+
+                <button type="submit" class="btn-submit">{{ 'Save changes' if expense else 'Add expense' }}</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

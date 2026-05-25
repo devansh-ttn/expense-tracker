@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="auth-title">Terms and Conditions</h1>
+            <p class="auth-subtitle">Please read these terms before using Spendly.</p>
+        </div>
+
+        <div class="auth-card legal-doc">
+            <p class="legal-lead">
+                <em>Last updated: May 25, 2026.</em> This document is provided for general information only and does not
+                constitute legal advice. If you need legal guidance for your situation, consult a qualified professional.
+            </p>
+
+            <h2>Acceptance of Terms</h2>
+            <p>
+                By accessing or using Spendly (&ldquo;the Service&rdquo;), you agree to be bound by these Terms and
+                Conditions. If you do not agree, do not use the Service. You must be able to form a binding contract in
+                your jurisdiction to use Spendly.
+            </p>
+
+            <h2>Use of Service</h2>
+            <p>
+                Spendly is a personal expense tracking tool. You agree to use the Service only for lawful purposes and in
+                accordance with these terms. You are responsible for maintaining the confidentiality of your account
+                credentials and for all activity that occurs under your account. You must not attempt to gain
+                unauthorized access to the Service, other users&rsquo; accounts, or related systems; interfere with or
+                disrupt the Service; or use automated means to access the Service in a way that could impair performance
+                or security without our prior written consent.
+            </p>
+            <p>
+                We may suspend or terminate access if we reasonably believe you have violated these terms or pose a risk
+                to the Service or other users.
+            </p>
+
+            <h2>User Data</h2>
+            <p>
+                You retain ownership of the expense records and related information you enter into Spendly. You grant us
+                a limited licence to host, process, back up, and display that data solely to operate and improve the
+                Service as described in our documentation and privacy materials.
+            </p>
+            <p>
+                You are responsible for the accuracy of amounts, categories, dates, and descriptions you submit. The
+                Service is not a substitute for professional financial, tax, or accounting advice. You should verify
+                important figures independently before relying on them for decisions.
+            </p>
+            <p>
+                We take reasonable measures to protect your data but cannot guarantee absolute security. You use the
+                Service at your own risk regarding data loss; you should keep independent records where appropriate.
+            </p>
+
+            <h2>Limitations of Liability</h2>
+            <p>
+                To the fullest extent permitted by applicable law, Spendly and its operators provide the Service
+                &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of any kind, whether express,
+                implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose,
+                and non-infringement.
+            </p>
+            <p>
+                To the extent permitted by law, we shall not be liable for any indirect, incidental, special,
+                consequential, or punitive damages, or any loss of profits, data, goodwill, or other intangible losses,
+                arising out of or in connection with your use of or inability to use the Service, even if we have been
+                advised of the possibility of such damages. Our aggregate liability for any claim arising from these
+                terms or the Service shall not exceed the greater of (a) the amount you paid us for the Service in the
+                twelve months preceding the claim, or (b) zero if the Service is provided free of charge.
+            </p>
+            <p>
+                Some jurisdictions do not allow certain limitations; in those cases, our liability is limited to the
+                maximum extent permitted by law.
+            </p>
+
+            <h2>Changes to Terms</h2>
+            <p>
+                We may update these Terms and Conditions from time to time. We will post the revised version on this page
+                and update the &ldquo;Last updated&rdquo; date when we do. Your continued use of the Service after changes
+                become effective constitutes acceptance of the revised terms. If you do not agree, you must stop using
+                the Service.
+            </p>
+        </div>
+
+        <p class="auth-switch">
+            <a href="{{ url_for('landing') }}">Back to home</a>
+        </p>
+    </div>
+</section>
+
+{% endblock %}

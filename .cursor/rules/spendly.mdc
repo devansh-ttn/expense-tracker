@@ -1,0 +1,18 @@
+---
+description: Spendly FastAPI + PostgreSQL — patterns, Docker, tests
+alwaysApply: true
+---
+
+# Spendly project rules
+
+- **Stack:** FastAPI + asyncpg + PostgreSQL + Jinja2 server-rendered pages. Do not reintroduce Flask unless explicitly requested.
+- **Async:** Prefer `async def` route handlers and `await` for DB I/O. Keep CPU-bound work minimal in request paths.
+- **Tooling:** Use **uv** (`uv sync`, `uv run …`). Runtime deps in `[project]`; test helpers (`pytest`, `httpx` for Starlette TestClient, `pg8000` for DB truncation) in **`[dependency-groups].dev`**.
+- **Config:** `config/settings.py` — env `DATABASE_URL`, `SECRET_KEY` (also accepts `FLASK_SECRET_KEY`), `SKIP_CSRF`, `TESTING`.
+- **Docker:** `docker-compose.yml` defines `db` + `web` (`uvicorn --reload`, bind-mounted source). Rebuild only after dependency changes; see `README.md`.
+- **DB access:** Only through `database/db.py` and `Depends(db_connection)` in `app.py`. Use `asyncpg` patterns; enable new indexes/constraints in `init_db()` if schema changes.
+- **Sessions & CSRF:** `SessionMiddleware` + `CSRFMiddleware` in `app.py`. Forms must include hidden `csrf_token` (see templates).
+- **Passwords:** `werkzeug.security` scrypt hashes (same as prior Flask version).
+- **Dependencies:** Pin in `pyproject.toml`, run `uv lock`, explain new deps in the change summary.
+- **Tests:** PostgreSQL must be running (`docker compose up -d db`). See `tests/conftest.py` for truncation and CSRF helpers.
+- **Project map:** For layout and validation commands, read **`AGENTS.md`**.

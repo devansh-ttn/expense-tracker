@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block footer_terms_href -%}/terms{%- endblock %}
+{% block footer_privacy_href -%}/privacy{%- endblock %}
+
+{% block title %}Spendly — Track Every Rupee{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+<style>
+    .landing-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+    }
+
+    .landing-modal[hidden] {
+        display: none;
+    }
+
+    .landing-modal__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.65);
+        cursor: pointer;
+    }
+
+    .landing-modal__dialog {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 56rem);
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+    }
+
+    .landing-modal__close {
+        position: absolute;
+        top: 0.65rem;
+        right: 0.65rem;
+        z-index: 2;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: none;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #ffffff;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .landing-modal__close:hover {
+        background: rgba(0, 0, 0, 0.75);
+    }
+
+    .landing-modal__video {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        background: #000000;
+    }
+
+    .landing-modal__video iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    button.landing-hero__btn {
+        cursor: pointer;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="landing-hero" aria-labelledby="landing-hero-title">
+    <div class="landing-hero__inner">
+        <p class="landing-hero__badge">
+            <span class="landing-hero__badge-dot" aria-hidden="true"></span>
+            Free to use · No credit card needed
+        </p>
+        <h1 class="landing-hero__title" id="landing-hero-title">
+            <span class="landing-hero__title-line">Track every rupee.</span>
+            <span class="landing-hero__title-accent">Know where it goes.</span>
+        </h1>
+        <p class="landing-hero__subtitle">
+            Spendly helps you log expenses, spot patterns, and stay on budget —
+            without the spreadsheet headache.
+        </p>
+        <div class="landing-hero__actions">
+            <a href="{{ url_for('register') }}" class="landing-hero__btn">Create free account</a>
+            <button type="button" class="landing-hero__btn" id="how-it-works-open">See how it works</button>
+        </div>
+        <div class="landing-hero__preview">
+            <div class="landing-hero__window">
+                <div class="landing-hero__chrome" aria-hidden="true">
+                    <span class="landing-hero__dot landing-hero__dot--red"></span>
+                    <span class="landing-hero__dot landing-hero__dot--yellow"></span>
+                    <span class="landing-hero__dot landing-hero__dot--green"></span>
+                </div>
+                <div class="landing-hero__stats">
+                    <div class="landing-hero__stat">
+                        <span class="landing-hero__stat-label">This month</span>
+                        <span class="landing-hero__stat-value">₹18,240</span>
+                        <span class="landing-hero__stat-meta landing-hero__stat-meta--up">+12% vs last</span>
+                    </div>
+                    <div class="landing-hero__stat">
+                        <span class="landing-hero__stat-label">Budget left</span>
+                        <span class="landing-hero__stat-value">₹6,760</span>
+                        <span class="landing-hero__stat-meta landing-hero__stat-meta--ok">43% remaining</span>
+                    </div>
+                    <div class="landing-hero__stat">
+                        <span class="landing-hero__stat-label">Transactions</span>
+                        <span class="landing-hero__stat-value">34</span>
+                        <span class="landing-hero__stat-meta">this month</span>
+                    </div>
+                </div>
+                <div class="landing-hero__bars-card">
+                    <div class="landing-hero__bar-row">
+                        <span class="landing-hero__bar-label">Food</span>
+                        <div class="landing-hero__bar-track">
+                            <div class="landing-hero__bar landing-hero__bar--food" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div class="landing-hero__bar-row">
+                        <span class="landing-hero__bar-label">Travel</span>
+                        <div class="landing-hero__bar-track">
+                            <div class="landing-hero__bar landing-hero__bar--travel" style="width: 52%"></div>
+                        </div>
+                    </div>
+                    <div class="landing-hero__bar-row">
+                        <span class="landing-hero__bar-label">Bills</span>
+                        <div class="landing-hero__bar-track">
+                            <div class="landing-hero__bar landing-hero__bar--bills" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="how-it-works-modal" class="landing-modal" hidden aria-hidden="true">
+    <div class="landing-modal__backdrop" data-modal-close aria-hidden="true"></div>
+    <div class="landing-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="how-it-works-title">
+        <h2 id="how-it-works-title" class="visually-hidden">How Spendly works</h2>
+        <button type="button" class="landing-modal__close" data-modal-close aria-label="Close video">&times;</button>
+        <div class="landing-modal__video">
+            <iframe
+                id="how-it-works-video"
+                title="How Spendly works"
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+            ></iframe>
+        </div>
+    </div>
+</div>
+
+<section class="features">
+    <div class="features-inner">
+        <div class="feature-card">
+            <div class="feature-icon">₹</div>
+            <h3 class="feature-title">Log expenses instantly</h3>
+            <p class="feature-body">Add any expense in seconds. Category, amount, date, description — all in one simple form.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">◎</div>
+            <h3 class="feature-title">Understand your patterns</h3>
+            <p class="feature-body">See exactly where your money goes with category breakdowns and monthly summaries.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">◷</div>
+            <h3 class="feature-title">Filter by time period</h3>
+            <p class="feature-body">View your spending for any date range — last week, last month, or a custom period.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-inner">
+        <h2 class="cta-title">Ready to take control?</h2>
+        <p class="cta-body">Join thousands of people who track their expenses with Spendly.</p>
+        <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var modal = document.getElementById("how-it-works-modal");
+    var openBtn = document.getElementById("how-it-works-open");
+    var iframe = document.getElementById("how-it-works-video");
+    if (!modal || !openBtn || !iframe) return;
+
+    var embedSrc = iframe.getAttribute("data-src");
+
+    function openModal() {
+        iframe.src = embedSrc + (embedSrc.indexOf("?") >= 0 ? "&" : "?") + "autoplay=1";
+        modal.hidden = false;
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        iframe.src = "";
+        modal.hidden = true;
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+    }
+
+    openBtn.addEventListener("click", openModal);
+
+    modal.querySelectorAll("[data-modal-close]").forEach(function (el) {
+        el.addEventListener("click", closeModal);
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+})();
+</script>
+{% endblock %}

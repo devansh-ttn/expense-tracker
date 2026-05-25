@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: spendly
+      POSTGRES_PASSWORD: spendly
+      POSTGRES_DB: spendly
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spendly -d spendly"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://spendly:spendly@db:5432/spendly
+      SECRET_KEY: ${SECRET_KEY:-dev-docker-secret-change-in-production}
+      # Reliable file watching when the app tree is bind-mounted (Docker Desktop on macOS)
+      WATCHFILES_FORCE_POLLING: "true"
+    volumes:
+      - .:/app
+      # Keep the image-built .venv; do not replace it with the host bind mount
+      - web_venv:/app/.venv
+    command:
+      - uvicorn
+      - app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  web_venv:

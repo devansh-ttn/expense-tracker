@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="page-header-inner">
+        <div>
+            <h1 class="page-title">Profile</h1>
+            <p class="page-subtitle">Update how your name appears in Spendly.</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn-ghost">Back to dashboard</a>
+    </div>
+</section>
+
+<section class="panel-section">
+    <div class="panel-inner panel-narrow">
+        <div class="auth-card">
+            <dl class="profile-dl">
+                <dt>Email</dt>
+                <dd>{{ profile.email }}</dd>
+                <dt>Member since</dt>
+                <dd>{{ profile.created_at }}</dd>
+            </dl>
+
+            <form method="post" action="{{ url_for('profile') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-group">
+                    <label for="name">Display name</label>
+                    <input type="text" id="name" name="name" class="form-input" value="{{ profile.name }}" required>
+                </div>
+                <button type="submit" class="btn-submit">Save profile</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
